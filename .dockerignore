@@ -1,0 +1,20 @@
+# Python cache
+**/__pycache__/
+**/*.egg-info/
+**/dist/
+*.whl
+*.tar.gz
+
+# git
+.git/
+.gitignore
+
+# Docker
+Docker/img/
+
+# Working directories
+workdir*/
+
+# Build files
+**/build/
+**/install/

@@ -67,27 +67,58 @@ WORK_DIR="$BASE_DIR/workdir"
 
 mkdir -p "$WORK_DIR"
 
-docker pull tuoli96/hanguang:v1
+docker pull tuoli96/hanguang:latest
 
-docker tag tuoli96/hanguang:v1 hanguang:v1
+docker tag tuoli96/hanguang:latest hanguang:latest
 
-docker run -it --rm \
+docker run -it \
     -e HOST_UID="$(id -u)" \
     -e HOST_GID="$(id -g)" \
     -e DS_API_KEY \
     -v "$WORK_DIR:/workdir" \
     --network host \
     --name hanguang \
-    hanguang:v1
+    hanguang:latest
 ```
+
+This script is also available on [GitHub](https://github.com/TuoLi96/HanGuangAnalyzer/blob/main/Docker/run_docker.sh).
 
 The script loads the HanGuang Docker image and starts the container, mounting the host's `workdir` directory at `/workdir` inside the container.
 
 **Alternative Docker Image (Huawei Cloud):**
 
 ```bash
-docker pull swr.cn-east-3.myhuaweicloud.com/tuoli96/hanguang:v1
-docker tag swr.cn-east-3.myhuaweicloud.com/tuoli96/hanguang:v1 hanguang:v1
+docker pull swr.cn-east-3.myhuaweicloud.com/tuoli96/hanguang:latest
+docker tag swr.cn-east-3.myhuaweicloud.com/tuoli96/hanguang:latest hanguang:latest
+```
+
+Users can also build the Docker image locally and extend HanGuang by cloning the [HanGuangAnalyzer](https://github.com/TuoLi96/HanGuangAnalyzer) repository.
+
+**Clone the repository**
+```bash
+git clone git@github.com:TuoLi96/HanGuangAnalyzer.git
+```
+
+**Set the environment variable**
+
+Set `HG_ANALYZER_ROOT` to the root directory of the cloned repository:
+```bash
+export HG_ANALYZER_ROOT="/path/to/HanGuangAnalyzer"
+```
+
+**Build and run the development Docker container**
+```bash
+cd "$HG_ANALYZER_ROOT/Docker"
+./build_docker.sh
+./run_dev_docker.sh
+```
+
+**(Optional) Change the base Docker image**
+
+If you want to use a different base image, pull and tag it before running `build_docker.sh`:
+```bash
+docker pull swr.cn-east-3.myhuaweicloud.com/tuoli96/hanguang_base:latest
+docker tag swr.cn-east-3.myhuaweicloud.com/tuoli96/hanguang_base:latest hanguang_base:latest
 ```
 
 ### 4. Run Static Analysis

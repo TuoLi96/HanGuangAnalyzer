@@ -6,13 +6,14 @@ WORK_DIR="$BASE_DIR/workdir"
 
 mkdir -p "$WORK_DIR"
 
-docker pull tuoli96/hanguang:v1
+docker pull tuoli96/hanguang:latest
+docker tag tuoli96/hanguang:latest hanguang:latest
 
-docker run -it --rm \
+docker run -it \
     -e HOST_UID="$(id -u)" \
     -e HOST_GID="$(id -g)" \
 	-e DS_API_KEY \
     -v "$WORK_DIR:/workdir" \
 	--network host \
     --name hanguang \
-    hanguang:v1
+    hanguang:latest

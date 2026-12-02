@@ -1,0 +1,19 @@
+# Docker images
+Docker/img/*.tar
+
+# Working directories
+workdir*/
+
+# Install directories
+install/
+
+# Python packaging
+*.egg-info/
+**/build/
+**/dist/
+*.whl
+*.tar.gz
+
+# Python cache
+__pycache__/
+*.py[cod]

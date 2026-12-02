@@ -1,0 +1,53 @@
+FROM hanguang_base:latest
+
+ARG USER_NAME=hanguang
+
+ENV HG_ROOT=/HanGuang
+ENV HG_ENV=/opt/HanGuang-env
+
+WORKDIR ${HG_ENV}
+RUN python3 -m venv .venv
+ENV VIRTUAL_ENV=${HG_ENV}/.venv
+ENV PATH="${VIRTUAL_ENV}/bin:${PATH}"
+RUN DEBIAN_FRONTEND=noninteractive pip install --no-cache-dir \
+	setuptools \
+	wheel \
+    build \
+    tree_sitter \
+    tree_sitter_c \
+    openai \
+    tqdm \
+	lxml \
+	PyYAML
+
+COPY README.md ${HG_ROOT}/README.md
+COPY Config ${HG_ROOT}/Config
+COPY Document ${HG_ROOT}/Document
+COPY Metadata ${HG_ROOT}/Metadata
+COPY Scripts ${HG_ROOT}/Scripts
+COPY Source ${HG_ROOT}/Source
+COPY HTML/BugConfirm ${HG_ROOT}/HTML/BugConfirm
+
+WORKDIR ${HG_ROOT}/Source/python
+RUN rm -rf hanguang.egg-info build dist \
+	&& python -m build \
+	&& pip install . \
+	&& rm -rf hanguang.egg-info build dist
+
+RUN chown -R ${USER_NAME}:${USER_NAME} ${HG_ENV}
+
+ENV VIRTUAL_ENV=${HG_ENV}/.venv
+ENV PATH="${VIRTUAL_ENV}/bin:${PATH}"
+
+ENV HG_WORK_ROOT=/workdir
+ENV HG_FRONTEND="${HG_ROOT}/install/bin/Frontend"
+ENV HG_CHECKED_SRC="${HG_WORK_ROOT}/linux"
+ENV HG_BUGCONFIRM_HOST=127.0.0.1
+
+WORKDIR ${HG_ROOT}
+
+COPY Docker/entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
+ENTRYPOINT ["/entrypoint.sh"]
+CMD ["bash"]

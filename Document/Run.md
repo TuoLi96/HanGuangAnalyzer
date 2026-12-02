@@ -21,15 +21,15 @@ Download and extract the Linux kernel source code into `workdir/linux`.
 Pull the HanGuang Docker image from Docker Hub:
 
 ```bash
-docker pull tuoli96/hanguang:v1
-docker tag tuoli96/hanguang:v1 hanguang:v1
+docker pull tuoli96/hanguang:latest
+docker tag tuoli96/hanguang:latest hanguang:latest
 ```
 
 Alternatively, pull the image from Huawei Cloud:
 
 ```bash
-docker pull swr.cn-east-3.myhuaweicloud.com/tuoli96/hanguang:v1
-docker tag swr.cn-east-3.myhuaweicloud.com/tuoli96/hanguang:v1 hanguang:v1
+docker pull swr.cn-east-3.myhuaweicloud.com/tuoli96/hanguang:latest
+docker tag swr.cn-east-3.myhuaweicloud.com/tuoli96/hanguang:latest hanguang:latest
 ```
 
 #### 1.4 Configure the API Key
@@ -43,14 +43,14 @@ export DS_API_KEY="your-deepseek-api-key"
 #### 1.5 Launch the Docker Container
 
 ```bash
-docker run -it --rm \
+docker run -it \
     -e HOST_UID="$(id -u)" \
     -e HOST_GID="$(id -g)" \
     -e DS_API_KEY \
     -v "workdir:/workdir" \
     --network host \
     --name hanguang \
-    hanguang:v1
+    hanguang:latest
 ```
 
 ### 2. Compile the Linux Kernel
