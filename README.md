@@ -169,7 +169,7 @@ To add or configure typestate specifications:
 
 This project accompanies the following research paper:
 
-**A Typestate-Guided Agent with Multi-Dimensional Kernel Knowledge for Cost-Effective Bug Detection**
+**A Typestate-Guided Agent with Multi-Dimensional Kernel Knowledge for Cost-Effective Bug Detection** ([arXiv](https://arxiv.org/abs/2612.12419))
 
 The paper presents the design and implementation of HanGuang (KernelSleuth), a typestate-guided agent that leverages multi-dimensional kernel knowledge for cost-effective Linux kernel bug detection.
 
